@@ -4,10 +4,16 @@ import { BookIssueService } from "../services/BookIssueService";
 import { IBookIssueService } from "../services/IBookIssueService";
 import { BookIssueRepository } from "../repositories/BookIssueRepository";
 import { IBookIssueRepository } from "../repositories/IBookIssueRepository";
+import { IMemberRepository } from "../repositories/IMemberRepository";
+import { MemberRepository } from "../repositories/MemberRepository";
+import { IBookRepository } from "../repositories/IBookRepository";
+import { BookRepository } from "../repositories/BookRepository";
 import { Mapper } from "../utils/mapper";
 
 const issueRepository: IBookIssueRepository = new BookIssueRepository();
-const issueService: IBookIssueService = new BookIssueService(issueRepository);
+const memberRepository: IMemberRepository = new MemberRepository();
+const bookRepository: IBookRepository = new BookRepository();
+const issueService: IBookIssueService = new BookIssueService(issueRepository, memberRepository, bookRepository);
 
 export const bookIssueController = new Elysia({ prefix: "/issues" })
     .get("/", (): Array<BookIssue> => {

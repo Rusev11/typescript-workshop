@@ -10,12 +10,15 @@ import { IBookIssueRepository } from "../repositories/IBookIssueRepository";
 import { BookIssueRepository } from "../repositories/BookIssueRepository";
 import { IBookIssueService } from "../services/IBookIssueService";
 import { BookIssueService } from "../services/BookIssueService";
+import { IBookRepository } from "../repositories/IBookRepository";
+import { BookRepository } from "../repositories/BookRepository";
 
 const memberRepository: IMemberRepository = new MemberRepository()
 const memberService: IMemberService = new MemberService(memberRepository)
 
 const issueRepository: IBookIssueRepository = new BookIssueRepository();
-const issueService: IBookIssueService = new BookIssueService(issueRepository);
+const bookRepository: IBookRepository = new BookRepository();
+const issueService: IBookIssueService = new BookIssueService(issueRepository, memberRepository, bookRepository);
 
 // Export this as a plugin (no .listen here). app.ts should be the only entrypoint.
 export const memberController = new Elysia({ prefix: "/members" })
